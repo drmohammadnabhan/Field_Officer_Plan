@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="theme-erdtree">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوثيقة الرئيسية — تحسين خطة الضباط الميدانيين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.theme-erdtree{
+  --bg:#F5F0E4; --surface:#EDE5D0; --elevated:#E8DFC8;
+  --accent:#C9A84C; --accent-dim:#A8883C; --accent-2:#8B3A1A;
+  --text:#2C1A00; --text-muted:#5A3E10; --text-faint:#8B6914; --divider:#D4C4A0;
+  --table-header:#C9A84C; --table-alt:#F0E8D0;
+  --font-display:Georgia,'Times New Roman',serif;
+  --font-body:Georgia,'Times New Roman',serif;
+  --font-label:Calibri,Arial,sans-serif;
+  --font-ar:'Noto Naskh Arabic','Geeza Pro','Segoe UI',Tahoma,Arial,sans-serif;
+  --radius:4px; --border:1px solid #D4C4A0; --accent-bar:4px solid #C9A84C;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; margin:0; padding:0;}
+.wrap{max-width:880px; margin:0 auto; padding:0 1.25rem 4rem;}
+
+/* Arabic typography (form controls don't inherit font-family, so target them too) */
+html[lang="ar"] body,
+html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea, html[lang="ar"] button{
+  font-family:var(--font-ar);
+}
+html[lang="ar"] body{ line-height:1.9; }
+
+h1{font-family:var(--font-display); font-size:2rem; font-weight:bold; color:var(--text); border-bottom:1px solid var(--accent); padding-bottom:.35em; margin:0 0 1rem;}
+h2{font-family:var(--font-display); font-size:1.5rem; font-weight:bold; color:var(--text-muted); margin:0 0 .6rem;}
+h3{font-family:var(--font-display); font-size:1.15rem; font-weight:bold; font-style:italic; color:var(--text-faint); margin:1.2rem 0 .4rem;}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3{ font-family:var(--font-ar); font-style:normal; }
+p{margin:0 0 .85em; color:var(--text);}
+a{color:var(--accent-dim); text-decoration:underline;}
+code{font-family:'Courier New',monospace; background:var(--elevated); padding:.05em .35em; border-radius:3px; font-size:.92em; color:var(--accent-2); direction:ltr; unicode-bidi:isolate; display:inline-block;}
+.label{font-family:var(--font-label); font-size:.75rem; font-weight:bold; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-2);}
+html[lang="ar"] .label{ font-family:var(--font-ar); letter-spacing:0; }
+
+/* Language bar */
+.langbar{display:flex; justify-content:flex-end; padding-top:.7rem;}
+.lang-btn{font-family:var(--font-label); font-size:.78rem; font-weight:bold; letter-spacing:.05em; text-transform:uppercase;
+  background:var(--surface); color:var(--accent-2); border:1px solid var(--accent); border-radius:20px; padding:.35rem .95rem; cursor:pointer; display:inline-flex; align-items:center; gap:.45rem;}
+.lang-btn::before{content:"◆"; color:var(--accent); font-size:.8em;}
+.lang-btn:hover{background:var(--elevated);}
+
+/* Doc header */
+.doc-header{display:flex; justify-content:space-between; align-items:center; padding:.6rem 0; border-bottom:1px solid var(--accent); margin-bottom:1.5rem; font-family:var(--font-label); font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint);}
+.doc-header__theme{color:var(--accent);}
+
+/* Banner */
+.banner{background:var(--accent-2); color:#F5F0E4; font-family:var(--font-label); font-size:.85rem; text-align:center; padding:.55rem 1rem;}
+html[lang="ar"] .banner{ font-family:var(--font-ar); }
+.banner code{background:rgba(255,255,255,.15); color:#F5F0E4;}
+.banner--hidden{display:none;}
+
+/* Hero */
+.hero{background:var(--surface); border-top:3px solid var(--accent); border-bottom:3px solid var(--accent-2); padding:2rem; margin:1.2rem 0 2rem; border-radius:var(--radius); position:relative; overflow:hidden;}
+.hero .label{display:block; margin-bottom:.5rem;}
+.hero h1{border:none; margin-bottom:.5rem; font-size:1.9rem;}
+.hero p{color:var(--text-muted); margin-bottom:0;}
+.hero__motif{position:absolute; top:.5rem; inset-inline-end:1.2rem; color:var(--accent); opacity:.25; letter-spacing:.3em; font-size:1rem;}
+
+/* Callout */
+.callout{border-inline-start:var(--accent-bar); background:var(--surface); padding:1rem 1.25rem; border-radius:var(--radius); margin:1.5rem 0;}
+.callout h3{margin-top:0; color:var(--accent-2); font-style:normal;}
+.callout ol{margin:.4rem 0 0; padding-inline-start:1.3rem;}
+.callout li{margin-bottom:.3rem;}
+ol li::marker{color:var(--text-muted); font-weight:bold;}
+
+/* Nav */
+nav.toc{position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--divider); padding:.5rem 0; margin-bottom:1.5rem; display:flex; flex-wrap:wrap; gap:.3rem .9rem;}
+nav.toc a{font-family:var(--font-label); font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; text-decoration:none; color:var(--text-muted);}
+html[lang="ar"] nav.toc a{ font-family:var(--font-ar); text-transform:none; letter-spacing:0; font-size:.9rem; }
+nav.toc a:hover{color:var(--accent-2);}
+
+/* Section card */
+section.sec{background:#FBF8F0; border:var(--border); border-top:3px solid var(--accent); border-radius:var(--radius); padding:1.6rem 1.75rem; margin:0 0 1.5rem; scroll-margin-top:3.4rem;}
+section.sec > .label{display:block; margin-bottom:.25rem;}
+section.sec h2{margin-top:0;}
+
+/* Definition blocks */
+.def{display:flex; gap:.75rem; align-items:flex-start; padding:.6rem 0; border-bottom:1px dashed var(--divider);}
+.def:last-child{border-bottom:none;}
+.def__tag{flex:0 0 auto; font-family:var(--font-label); font-size:.65rem; font-weight:bold; text-transform:uppercase; letter-spacing:.05em; padding:.18rem .5rem; border-radius:3px; white-space:nowrap; margin-top:.2rem;}
+html[lang="ar"] .def__tag{ font-family:var(--font-ar); letter-spacing:0; font-size:.7rem; }
+.tag-dv{background:#C9A84C; color:#2C1A00;}
+.tag-pa{background:#8B3A1A; color:#F5F0E4;}
+.tag-ob{background:#5A3E10; color:#F5F0E4;}
+.tag-co{background:#8B6914; color:#F5F0E4;}
+.tag-ch{background:#E8DFC8; color:#8B3A1A; border:1px solid #8B3A1A;}
+.def p{margin:0;}
+.def small{color:var(--text-faint);}
+
+ul.diamond{list-style:none; padding-inline-start:1.4em; margin:.4rem 0 .9rem;}
+ul.diamond li{margin-bottom:.35rem;}
+ul.diamond li::before{content:"◆"; color:var(--accent); font-size:.7em; margin-inline-start:-1.4em; margin-inline-end:.6em; vertical-align:middle;}
+
+/* Contribute form */
+.contribute{margin-top:1.25rem; border-top:1px solid var(--divider); padding-top:1rem;}
+.contribute__btn{font-family:var(--font-label); font-size:.82rem; font-weight:bold; text-transform:uppercase; letter-spacing:.06em; background:none; border:none; color:var(--accent-2); cursor:pointer; padding:.2rem 0; display:inline-flex; align-items:center; gap:.45rem;}
+html[lang="ar"] .contribute__btn{ font-family:var(--font-ar); letter-spacing:0; font-size:.95rem; }
+.contribute__btn::before{content:"◆"; color:var(--accent); font-size:.8em;}
+.contribute__btn:hover{color:var(--accent-dim);}
+.comment-form{display:none; margin-top:1rem; background:var(--surface); border:var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem;}
+.comment-form.open{display:block;}
+.comment-form h4{font-family:var(--font-label); font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint); margin:0 0 .8rem;}
+html[lang="ar"] .comment-form h4{ font-family:var(--font-ar); letter-spacing:0; font-size:.85rem; }
+.comment-form h4 strong{color:var(--accent-2);}
+.field{margin-bottom:.8rem;}
+.field label{display:block; font-family:var(--font-label); font-size:.72rem; font-weight:bold; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-2); margin-bottom:.25rem;}
+html[lang="ar"] .field label{ font-family:var(--font-ar); letter-spacing:0; font-size:.82rem; }
+.row{display:flex; gap:.8rem; flex-wrap:wrap;}
+.row .field{flex:1; min-width:160px;}
+input[type=text], select, textarea{width:100%; font-family:var(--font-body); font-size:.95rem; color:var(--text); background:#FBF8F0; border:1px solid var(--divider); border-radius:var(--radius); padding:.5rem .6rem;}
+input[type=text]:focus, select:focus, textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 2px rgba(201,168,76,.25);}
+textarea{min-height:90px; resize:vertical;}
+.hint{font-family:var(--font-label); font-size:.75rem; color:var(--text-faint); font-style:italic; margin-top:.25rem;}
+html[lang="ar"] .hint{ font-family:var(--font-ar); }
+.submit-row{display:flex; align-items:center; gap:1rem; margin-top:.3rem; flex-wrap:wrap;}
+button.submit{font-family:var(--font-label); font-size:.82rem; font-weight:bold; text-transform:uppercase; letter-spacing:.06em; background:var(--accent-2); color:#F5F0E4; border:none; border-radius:var(--radius); padding:.6rem 1.3rem; cursor:pointer;}
+html[lang="ar"] button.submit{ font-family:var(--font-ar); letter-spacing:0; }
+button.submit:hover{background:#6E2E14;}
+button.submit:disabled{opacity:.6; cursor:default;}
+.form-status{font-family:var(--font-label); font-size:.82rem; margin:0;}
+html[lang="ar"] .form-status{ font-family:var(--font-ar); }
+.form-status--ok{color:#2C6E2C;}
+.form-status--error{color:var(--accent-2);}
+
+/* Glossary */
+.glossary dt{font-family:var(--font-label); font-size:.75rem; font-weight:bold; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-2); margin-top:.7rem;}
+html[lang="ar"] .glossary dt{ font-family:var(--font-ar); letter-spacing:0; font-size:.95rem; }
+.glossary dd{margin:.1rem 0 0; color:var(--text-muted); font-size:.98rem;}
+html[lang="ar"] .glossary dd{ margin-inline-start:0; }
+
+/* Footer + separator */
+.doc-footer{display:flex; justify-content:space-between; align-items:center; padding:.6rem 0; border-top:1px solid var(--divider); margin-top:2.5rem; font-family:var(--font-label); font-size:.75rem; color:var(--text-faint);}
+html[lang="ar"] .doc-footer{ font-family:var(--font-ar); }
+.doc-footer__motif{color:var(--accent); letter-spacing:.3em;}
+.section-sep{text-align:center; color:var(--accent); letter-spacing:.5em; margin:2rem 0 1rem;}
+.section-sep::before{content:"◆";}
+@media(max-width:560px){ section.sec{padding:1.2rem 1.1rem;} .hero{padding:1.4rem;} }
+</style>
+</head>
+<body>
+
+<div id="demoBanner" class="banner"></div>
+
+<div class="wrap">
+  <div class="langbar"><button id="langBtn" class="lang-btn" type="button"></button></div>
+
+  <header class="doc-header">
+    <span id="hName"></span>
+    <span class="doc-header__theme">◆&nbsp;&nbsp;ERDTREE LIGHT</span>
+  </header>
+
+  <main id="main"></main>
+
+  <div class="section-sep"></div>
+
+  <footer class="doc-footer">
+    <span id="fName"></span>
+    <span class="doc-footer__motif">◆&nbsp;&nbsp;◆&nbsp;&nbsp;◆</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — paste your Google Apps Script Web App URL below.
+   Until then, the page runs in DEMO MODE (nothing is saved).
+   ============================================================ */
+const CONFIG = { SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz7S0aYUS01nk6uWaj4SYkLi1LYhaBbfp2Z8X52v6ZxIh3pTEGSoDLp54Vq4RJdxIPB/exec" };
+const IS_DEMO = !CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.indexOf("PASTE") !== -1;
+
+/* Stored values stay canonical ENGLISH so the register + dashboard stay consistent,
+   regardless of the language the contributor is viewing. */
+const ROLES = [
+  {v:"Field Officer",          ar:"ضابط ميداني",        en:"Field Officer"},
+  {v:"Supervisor",             ar:"مشرف",               en:"Supervisor"},
+  {v:"Planning Unit",          ar:"وحدة التخطيط",        en:"Planning Unit"},
+  {v:"Trainee",                ar:"متدرّب",             en:"Trainee"},
+  {v:"Principal Investigator", ar:"باحث رئيسي",          en:"Principal Investigator"},
+  {v:"Chief Data Officer",     ar:"رئيس إدارة البيانات", en:"Chief Data Officer"},
+  {v:"Other",                  ar:"أخرى",               en:"Other"}
+];
+const CATEGORIES = [
+  {v:"Decision Variable",  ar:"متغيّر قرار",     en:"Decision Variable"},
+  {v:"Parameter / Input",  ar:"معطى / مُدخل",    en:"Parameter / Input"},
+  {v:"Objective",          ar:"هدف",             en:"Objective"},
+  {v:"Constraint",         ar:"قيد",             en:"Constraint"},
+  {v:"Challenge / Risk",   ar:"تحدٍّ / مخاطرة",  en:"Challenge / Risk"},
+  {v:"General / Not sure", ar:"عام / غير متأكد", en:"General / Not sure"}
+];
+const DEFAULT_CAT = "General / Not sure";
+
+const STR = {
+  brand:{ar:"د. محمد نبهان", en:"Dr. Mohammad Nabhan"},
+  toggleTo:{ar:"English", en:"العربية"},
+  heroLabel:{ar:"الوثيقة الرئيسية · مسودة 0.1 · للمراجعة التشاركية", en:"Master Document · Draft v0.1 · For collaborative refinement"},
+  heroTitle:{ar:"تحسين خطة الضباط الميدانيين", en:"Field Officer Plan Optimization"},
+  heroP:{
+    ar:"أتمتة الخطة اليومية لجمع الاستبيانات التي توجّه الضباط الميدانيين إلى المواقع عبر منظومة الحج لقياس رضا الحجّاج وجودة الخدمات — باستخدام نموذج رياضي للتحسين صامد أمام واقع الميدان.",
+    en:"Automating the daily survey-gathering plan that directs field officers to locations across the Hajj operation to measure pilgrim satisfaction and service quality — using an optimization model robust to the realities of the field."},
+  howTitle:{ar:"كيف تعمل هذه الصفحة", en:"How this page works"},
+  howP:{ar:"هذه مسودة حيّة. اقرأ كل قسم ثم أضف مدخلاتك في مكانها المناسب. معرفتك بالعملية الميدانية الحقيقية هي ما يجعل النموذج صحيحًا.",
+        en:"This is a living draft. Read each section, then add your input where it belongs. Your knowledge of the real operation is what makes the model valid."},
+  howSteps:[
+    {ar:"<strong>اقرأ</strong> مسودة كل قسم في الأسفل.", en:"<strong>Read</strong> the draft of each section below."},
+    {ar:"<strong>اضغط «أضف مدخلاتك»</strong> أسفل أي قسم لترك تعليق — تصحيح، أو عامل ناقص، أو قيد أغفلناه، أو تحدٍّ من الميدان.", en:"<strong>Click “Add your input”</strong> under any section to leave a comment — a correction, a missing factor, a constraint we forgot, or a challenge from the field."},
+    {ar:"<strong>لست متأكدًا من التصنيف؟</strong> اختر «عام / غير متأكد». لا مشكلة إطلاقًا — سيتولّى فريق النمذجة تصنيفه.", en:"<strong>Not sure how to classify it?</strong> Choose “General / Not sure.” That is completely fine — the modelling team will categorize it."},
+    {ar:"يُسجَّل كل مدخل باسمك حتى نتمكّن من تتبّعه ومناقشته وإظهار مكان دمجه بالضبط.", en:"Every input is recorded with your name so we can trace it, discuss it, and show you exactly where it was incorporated."}
+  ],
+  navGlossary:{ar:"المصطلحات", en:"Glossary"},
+  glossaryLabel:{ar:"مرجع", en:"Reference"},
+  glossaryTitle:{ar:"المصطلحات — كيف تصنّف مدخلاتك", en:"Glossary — how to classify your input"},
+  glossaryIntro:{ar:"لست مضطرًا لإصابة التصنيف. إن لم تكن متأكدًا فاختر «عام / غير متأكد». لكن إن أردت:", en:"You do <em>not</em> need to get this right. If unsure, pick “General / Not sure.” But if you want to:"},
+  glossary:[
+    {t:{ar:"متغيّر القرار", en:"Decision Variable"}, d:{ar:"شيء ينبغي أن <em>يقرّره</em> النموذج — مثل أي ضابط يذهب إلى أين، ومتى.", en:"Something the model should <em>decide</em> — e.g., which officer goes where, and when."}},
+    {t:{ar:"معطى / مُدخل", en:"Parameter / Input"}, d:{ar:"حقيقة أو رقم <em>معلوم</em> يحتاجه النموذج — مثل أوقات التنقّل، والحصص، وأين يوجد الحجّاج عادةً.", en:"A <em>given</em> fact or number the model needs — e.g., travel times, quotas, where pilgrims usually are."}},
+    {t:{ar:"هدف", en:"Objective"}, d:{ar:"شيء نريد <em>تعظيمه أو تقليله</em> — مثل جمع استبيانات أكثر، أو تنقّل أقل.", en:"Something we want to <em>maximize or minimize</em> — e.g., more surveys collected, less travel."}},
+    {t:{ar:"قيد", en:"Constraint"}, d:{ar:"<em>قاعدة</em> يجب أن تتحقّق — مثل أن الضابط لا يمكن أن يكون في مكانين معًا.", en:"A <em>rule</em> that must hold — e.g., an officer cannot be in two places at once."}},
+    {t:{ar:"تحدٍّ / مخاطرة", en:"Challenge / Risk"}, d:{ar:"مشكلة واقعية يجب أن تتعامل معها الخطة — مثل عدم وجود الحجّاج في الموقع.", en:"A real-world problem the plan must cope with — e.g., pilgrims not found at a location."}},
+    {t:{ar:"عام / غير متأكد", en:"General / Not sure"}, d:{ar:"أي شيء آخر. سيتولّى فريق النمذجة تصنيفه.", en:"Anything else. The modelling team will classify it for you."}}
+  ],
+  form:{
+    contribute:{ar:"أضف مدخلاتك إلى هذا القسم", en:"Add your input to this section"},
+    heading:{ar:"مدخلاتك إلى:", en:"Your input to:"},
+    name:{ar:"اسمك", en:"Your name"},
+    namePh:{ar:"مثال: محمد حريري", en:"e.g., Mohammad Hareeri"},
+    role:{ar:"دورك", en:"Your role"},
+    category:{ar:"نوع المدخل", en:"Type of input"},
+    categoryHint:{ar:"لست متأكدًا؟ اتركه على «عام / غير متأكد» — سنتولّى تصنيفه.", en:"Not sure? Leave it on “General / Not sure” — we’ll classify it."},
+    comment:{ar:"تعليقك", en:"Your comment"},
+    commentPh:{ar:"تصحيح، أو عامل ناقص، أو قيد أغفلناه، أو تحدٍّ من الميدان…", en:"A correction, a missing factor, a constraint we forgot, or a challenge from the field…"},
+    submit:{ar:"إرسال المدخل", en:"Submit input"},
+    sending:{ar:"جارٍ الإرسال…", en:"Sending…"},
+    okDemo:{ar:"✓ تم الالتقاط (تجريبي). اربط جدول Google لحفظه للفريق.", en:"✓ Captured (demo). Connect the Google Sheet to save it for the team."},
+    okLive:{ar:"✓ شكرًا لك — تم تسجيل مدخلك.", en:"✓ Thank you — your input was recorded."},
+    err:{ar:"تعذّر الإرسال الآن — تحقّق من اتصالك وحاول مجددًا. نصّك محفوظ.", en:"Couldn’t send just now — check your connection and try again. Your text is still here."},
+    validate:{ar:"الرجاء إضافة اسمك وتعليقك.", en:"Please add your name and a comment."}
+  },
+  banner:{ar:"وضع المعاينة/التجربة — تظهر المدخلات على هذه الشاشة لكنها لا تُحفظ بعد. اربط جدول Google (راجع <code>SETUP-GUIDE.md</code>) لجمع المدخلات من الجميع.",
+          en:"Preview / demo mode — submissions are shown on this screen but not yet saved. Connect your Google Sheet (see <code>SETUP-GUIDE.md</code>) to collect input from everyone."},
+  footer:{ar:"الوثيقة الرئيسية · تحسين خطة الضباط الميدانيين", en:"Field Officer Plan Optimization · Master Document"}
+};
+
+/* Sections. `key` is the canonical value stored in the register (English, stable). */
+const SECTIONS = [
+  { id:"overview", key:"01 — Project Overview", num:"01",
+    title:{ar:"نظرة عامة على المشروع والغرض منه", en:"Project Overview & Purpose"},
+    nav:{ar:"نظرة عامة", en:"Overview"},
+    blocks:[
+      {p:{ar:"تقوم وحدة تخطيط رئيسية حاليًا ببناء خطة عمل يومية يدويًا، تحدّد فيها أهداف الاستبيانات والمواقع لمشرفي الضباط الميدانيين، الذين بدورهم يراقبون ضباطهم ويعيدون توجيههم. نقترح أتمتة هذا التخطيط بنموذج تحسين لإنتاج خطط يومية أسرع، تُوزّع الجهد وفق حصص الاستبيانات، وتستخدم الضباط بكفاءة، وتبقى صامدة عندما لا يسير اليوم كما هو مخطّط.",
+            en:"A chief planning unit currently builds a daily action plan by hand, setting survey targets and locations for field-officer supervisors, who in turn monitor and redirect the officers in their group. We propose to automate this planning with an optimization model so that daily plans are produced faster, allocate effort against survey quotas, use officers efficiently, and remain robust when the day does not go as planned."}},
+      {p:{ar:"<strong>الرعاة والفريق:</strong> رئيس إدارة البيانات الأستاذ مصعب وديع؛ والدكتور محمد نبهان والأستاذ محمد حريري (الهندسة الصناعية، الباحثان الرئيسيان)؛ وفريق من المتدرّبين في هندسة البرمجيات وعلوم الحاسب.",
+            en:"<strong>Sponsors & team:</strong> Chief Data Officer Mr. Mosab Wadea; Dr. Mohammad Nabhan and Mr. Mohammad Hareeri (Industrial Engineering, principal investigators); and a team of software-engineering and computer-science trainees."}}
+    ]},
+  { id:"problem", key:"02 — Problem Statement", num:"02",
+    title:{ar:"بيان المشكلة", en:"Problem Statement"}, nav:{ar:"المشكلة", en:"Problem"},
+    blocks:[
+      {p:{ar:"في كل يوم، يجب توجيه عدد محدود من الضباط الميدانيين والمشرفين إلى مواقع لمقابلة الحجّاج وتقييم مزوّدي الخدمات مقابل حصص الاستبيانات. بناء تلك الخطة يدويًا بطيء ويصعب تحسينه، ويتعرّض تنفيذها لاضطرابات الميدان:",
+            en:"Each day, a limited number of field officers and supervisors must be directed to locations to interview pilgrims and assess service providers against survey quotas. Building that plan by hand is slow and hard to optimize, and execution is disrupted by field realities:"}},
+      {ul:[
+        {ar:"عدم وجود الحجّاج في الموقع المتوقّع لأنهم يؤدّون شعيرة في مكان آخر.", en:"Pilgrims are not at the expected location because they are performing a ritual elsewhere."},
+        {ar:"عدم دقّة الموقع المسجّل أصلًا.", en:"The recorded location is simply inaccurate."},
+        {ar:"تعذّر وصول الضباط إلى بعض المواقع في أوقات معيّنة.", en:"Officers cannot access certain locations at certain times."},
+        {ar:"استهلاك التنقّل بين المواقع وقتًا أطول من المتوقّع.", en:"Travel between locations consumes more time than anticipated."},
+        {ar:"تغيّر الحصص والأولويات وتوافر الضباط خلال اليوم.", en:"Quotas, priorities, and officer availability change through the day."}
+      ]},
+      {p:{ar:"نحتاج طريقة تخطيط تُوزّع الضباط وفق الحصص مع توقّع هذه الاضطرابات صراحةً، بدلًا من افتراض عالم مثالي.",
+            en:"We need a planning method that allocates officers against quotas while explicitly anticipating these disruptions, rather than assuming a perfect world."}}
+    ]},
+  { id:"scope", key:"03 — Scope", num:"03",
+    title:{ar:"النطاق", en:"Scope"}, nav:{ar:"النطاق", en:"Scope"},
+    blocks:[
+      {h3:{ar:"ضمن النطاق", en:"In scope"}},
+      {ul:[
+        {ar:"التوزيع اليومي للضباط الميدانيين والمشرفين على المواقع والفترات الزمنية.", en:"Daily assignment of field officers and supervisors to locations and time slots."},
+        {ar:"توزيع جهد الاستبيانات وفق حصص لكل نوع استبيان (رضا الحجّاج واستبيانات جودة الخدمة/المزوّدين).", en:"Allocation of survey effort against per-survey-type quotas (pilgrim satisfaction and service-quality/provider surveys)."},
+        {ar:"استغلال الضباط، ووقت/مسافة التنقّل، وجدوى نوافذ الوصول والوقت.", en:"Officer utilization, travel time/distance, and access/time-window feasibility."},
+        {ar:"الصمود أمام عدم اليقين في حضور الحجّاج، وعدم دقّة المواقع، واضطرابات الوصول، بما في ذلك إعادة التخطيط خلال اليوم.", en:"Robustness to uncertain pilgrim presence, inaccurate locations, and access disruptions, including re-planning during the day."}
+      ]},
+      {h3:{ar:"خارج النطاق (مبدئيًا — للتأكيد)", en:"Out of scope (for now — confirm)"}},
+      {ul:[
+        {ar:"مستويات التوظيف طويلة المدى والتعيين.", en:"Long-term staffing levels and hiring."},
+        {ar:"بنية تتبّع المواقع اللحظي عبر GPS (يُفترض كمُدخل مستقبلي محتمل).", en:"Real-time GPS tracking infrastructure (assumed as a possible future input)."}
+      ]}
+    ]},
+  { id:"model", key:"04 — Optimization Model", num:"04",
+    title:{ar:"منهجية الحل — نموذج التحسين", en:"Solution Approach — The Optimization Model"}, nav:{ar:"نموذج التحسين", en:"Optimization Model"},
+    blocks:[
+      {p:{ar:"ستُنتَج الخطة عبر نموذج رياضي للتحسين. في الأسفل هيكل مبدئي لمكوّناته الأربعة إضافةً إلى كيفية تعاملنا مع عدم اليقين. تُظهر الوسوم تصنيف كل عنصر — راجع <a href='#glossary'>المصطلحات</a> إن لم تكن الكلمات مألوفة. <em>كل ما هنا اقتراح مبدئي قابل للنقاش والتحسين.</em>",
+            en:"The plan will be produced by a mathematical optimization model. Below is a starting skeleton of its four building blocks plus how we handle uncertainty. The chips show how each item is classified — see the <a href='#glossary'>glossary</a> if the terms are unfamiliar. <em>Everything here is a starting proposal to be challenged and refined.</em>"}},
+      {h3:{ar:"4.1 متغيّرات القرار — ما يقرّره النموذج", en:"4.1 Decision Variables — what the model decides"}},
+      {def:"tag-dv", tag:{ar:"متغيّر قرار", en:"Decision var"}, body:{ar:"<code dir='ltr'>x[o,l,t] = 1</code> إذا خُصّص الضابط <em>o</em> للموقع <em>l</em> في الفترة <em>t</em>، وإلا 0.", en:"<code dir='ltr'>x[o,l,t] = 1</code> if officer <em>o</em> is assigned to location <em>l</em> in time slot <em>t</em>, else 0."}},
+      {def:"tag-dv", tag:{ar:"متغيّر قرار", en:"Decision var"}, body:{ar:"<code dir='ltr'>q[o,s,l,t]</code> = عدد استبيانات النوع <em>s</em> المستهدف أن يجمعها الضابط <em>o</em> في <em>l</em> خلال <em>t</em>.", en:"<code dir='ltr'>q[o,s,l,t]</code> = number of surveys of type <em>s</em> officer <em>o</em> is targeted to collect at <em>l</em> in <em>t</em>."}},
+      {def:"tag-dv", tag:{ar:"متغيّر قرار", en:"Decision var"}, body:{ar:"<code dir='ltr'>r[o,t]</code> = قرارات إعادة التوجيه/التخصيص من المشرف خلال اليوم. <small>(طريقة تمثيل إعادة التخطيط مفتوحة.)</small>", en:"<code dir='ltr'>r[o,t]</code> = supervisor redirection / re-assignment decisions during the day. <small>(How we represent re-planning is open.)</small>"}},
+      {h3:{ar:"4.2 المعطيات — المُدخلات المعلومة", en:"4.2 Parameters — the given inputs"}},
+      {def:"tag-pa", tag:{ar:"معطى", en:"Parameter"}, body:{ar:"المجموعات: الضباط <code dir='ltr'>O</code>، المشرفون، المواقع <code dir='ltr'>L</code>، الفترات الزمنية <code dir='ltr'>T</code>، أنواع الاستبيانات <code dir='ltr'>S</code>.", en:"Sets: officers <code dir='ltr'>O</code>, supervisors, locations <code dir='ltr'>L</code>, time slots <code dir='ltr'>T</code>, survey types <code dir='ltr'>S</code>."}},
+      {def:"tag-pa", tag:{ar:"معطى", en:"Parameter"}, body:{ar:"حصة مستهدفة لكل نوع استبيان <code dir='ltr'>Q[s]</code> (مع حصة أقل للمشرفين).", en:"Quota target per survey type <code dir='ltr'>Q[s]</code> (with supervisors carrying a reduced quota)."}},
+      {def:"tag-pa", tag:{ar:"معطى", en:"Parameter"}, body:{ar:"حضور الحجّاج المتوقّع <code dir='ltr'>p[l,t]</code> — احتمال إيجاد حجّاج في <em>l</em> خلال <em>t</em>.", en:"Expected pilgrim availability <code dir='ltr'>p[l,t]</code> — chance of finding pilgrims at <em>l</em> in <em>t</em>."}},
+      {def:"tag-pa", tag:{ar:"معطى", en:"Parameter"}, body:{ar:"وقت/مسافة التنقّل <code dir='ltr'>d[l,l']</code>؛ سعة الضابط لكل فترة؛ مدة الاستبيان.", en:"Travel time / distance <code dir='ltr'>d[l,l']</code>; officer capacity per slot; survey duration."}},
+      {def:"tag-pa", tag:{ar:"معطى", en:"Parameter"}, body:{ar:"نوافذ توافر الضباط؛ قدرة الضابط على نوع الاستبيان (مثل اللغة)؛ نوافذ الوصول للموقع.", en:"Officer availability windows; officer–survey capability (e.g., language); location access windows."}},
+      {h3:{ar:"4.3 الأهداف — ما نُحسّنه", en:"4.3 Objectives — what we optimize"}},
+      {def:"tag-ob", tag:{ar:"هدف", en:"Objective"}, body:{ar:"تعظيم تحقيق الحصص الموزون عبر أنواع الاستبيانات.", en:"Maximize weighted quota fulfilment across survey types."}},
+      {def:"tag-ob", tag:{ar:"هدف", en:"Objective"}, body:{ar:"تعظيم استغلال الضباط (تقليل وقت الفراغ).", en:"Maximize officer utilization (minimize idle time)."}},
+      {def:"tag-ob", tag:{ar:"هدف", en:"Objective"}, body:{ar:"تقليل إجمالي وقت/مسافة التنقّل.", en:"Minimize total travel time / distance."}},
+      {def:"tag-ob", tag:{ar:"هدف", en:"Objective"}, body:{ar:"تعظيم الصمود — تغطية تصمد حتى عندما تكون المُدخلات خاطئة. <small>(تعدّد الأهداف ← الترجيح مقابل ترتيب الأولوية قرار تصميمي.)</small>", en:"Maximize robustness — coverage that still holds when inputs are wrong. <small>(Multiple objectives → weighting vs. priority order is a design decision.)</small>"}},
+      {h3:{ar:"4.4 القيود — القواعد الواجب تحقّقها", en:"4.4 Constraints — the rules that must hold"}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"كل ضابط في موقع واحد على الأكثر لكل فترة زمنية.", en:"Each officer is in at most one location per time slot."}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"احترام نوافذ توافر الضباط ونوافذ الوصول للمواقع.", en:"Respect officer availability and location access windows."}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"ألا تتجاوز أهداف الاستبيانات سعة الضابط لكل فترة.", en:"Survey targets cannot exceed officer capacity per slot."}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"عدم إسناد إلا الاستبيانات التي يقدر الضابط على تنفيذها.", en:"Only assign surveys an officer is capable of running."}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"جدوى التنقّل: يتّسع زمن الانتقال بين موقعين متتاليين ضمن الفجوة الزمنية للفترة.", en:"Travel feasibility: time to move between consecutive locations fits the slot gap."}},
+      {def:"tag-co", tag:{ar:"قيد", en:"Constraint"}, body:{ar:"تحقيق الحصص لكل نوع استبيان (غالبًا قيد <em>مرن</em> مع غرامة عجز).", en:"Quota attainment per survey type (likely a <em>soft</em> constraint with a shortfall penalty)."}},
+      {h3:{ar:"4.5 عدم اليقين والصمود — التخطيط للواقع", en:"4.5 Uncertainty & Robustness — planning for the real world"}},
+      {def:"tag-ch", tag:{ar:"تحدٍّ", en:"Challenge"}, body:{ar:"قد لا يكون الحجّاج حاضرين — نمذجة العائد المتوقّع كـ <code dir='ltr'>q × p[l,t]</code> بدلًا من اليقين.", en:"Pilgrims may not be present — model expected yield as <code dir='ltr'>q × p[l,t]</code> rather than certainty."}},
+      {def:"tag-ch", tag:{ar:"تحدٍّ", en:"Challenge"}, body:{ar:"عدم دقّة المواقع واضطرابات الوصول — تُعالَج عبر هوامش، أو تكرار احتياطي، أو قيود سيناريو/احتمالية.", en:"Inaccurate locations and access disruptions — address via buffers, redundancy, or scenario/chance constraints."}},
+      {def:"tag-ch", tag:{ar:"تحدٍّ", en:"Challenge"}, body:{ar:"إعادة التخطيط — منهج على مرحلتين: اعتماد خطة ثم اتخاذ إجراء تصحيحي مع تقدّم اليوم.", en:"Re-planning — a two-stage approach: commit a plan, then take recourse as the day unfolds."}}
+    ]},
+  { id:"deliverables", key:"05 — Deliverables", num:"05",
+    title:{ar:"المخرجات", en:"Deliverables"}, nav:{ar:"المخرجات", en:"Deliverables"},
+    blocks:[
+      {ul:[
+        {ar:"هذه الوثيقة الرئيسية بصيغتها النهائية (المشكلة، النطاق، المنهجية، المخرجات).", en:"This finalized master document (problem, scope, approach, deliverables)."},
+        {ar:"الصياغة الرياضية الكاملة للنموذج (المتغيّرات، المعطيات، الأهداف، القيود).", en:"The full mathematical model formulation (variables, parameters, objectives, constraints)."},
+        {ar:"نموذج أولي/حلّال يعمل وينتج خطة يومية.", en:"A working solver/prototype that produces a daily plan."},
+        {ar:"مخطّط ومسار بيانات المُدخلات.", en:"Input data schema and pipeline."},
+        {ar:"مخرجات الخطة اليومية — لكل مشرف ولكل ضابط.", en:"Daily plan output — per supervisor and per officer."},
+        {ar:"آلية صمود/إعادة تخطيط لاضطرابات منتصف اليوم.", en:"A robustness / re-planning mechanism for mid-day disruptions."},
+        {ar:"التحقّق مقابل عمليات تاريخية أو حيّة.", en:"Validation against historical or live operations."}
+      ]}
+    ]},
+  { id:"general", key:"06 — General Input", num:"06",
+    title:{ar:"مدخلات عامة — أي شيء آخر", en:"General Input — anything else"}, nav:{ar:"مدخلات عامة", en:"General Input"},
+    blocks:[
+      {p:{ar:"أي شيء لا يندرج تحت قسم أعلاه — تحدٍّ من الميدان، أو سؤال، أو ملاحظة، أو فكرة، أو شيء لست متأكدًا من تصنيفه. لا شيء أصغر من أن يُذكر؛ إن كان يؤثّر في العملية الحقيقية فيجب أن يعرفه النموذج.",
+            en:"Anything that does not fit a section above — a challenge from the field, a question, a concern, an idea, or something you are not sure how to classify. Nothing is too small; if it shapes the real operation, the model should know about it."}}
+    ]}
+];
+
+let L = (function(){ try{ return localStorage.getItem("fopo_lang") || "ar"; }catch(e){ return "ar"; } })();
+function t(o){ return o ? (o[L] || o.en || "") : ""; }
+
+/* remembered identity */
+function remember(name, role){ try{ localStorage.setItem("fopo_id", JSON.stringify({name,role})); }catch(e){} }
+function recall(){ try{ return JSON.parse(localStorage.getItem("fopo_id")||"{}"); }catch(e){ return {}; } }
+
+function blockHTML(b){
+  if(b.p)  return "<p>"+t(b.p)+"</p>";
+  if(b.h3) return "<h3>"+t(b.h3)+"</h3>";
+  if(b.ul) return '<ul class="diamond">'+b.ul.map(function(li){return "<li>"+t(li)+"</li>";}).join("")+"</ul>";
+  if(b.def) return '<div class="def"><span class="def__tag '+b.def+'">'+t(b.tag)+'</span><p>'+t(b.body)+"</p></div>";
+  return "";
+}
+
+function renderMain(){
+  var labelSection = (L==="ar" ? "القسم " : "Section ");
+  var nav = '<nav class="toc">'+
+    SECTIONS.map(function(s){return '<a href="#'+s.id+'">'+t(s.nav)+'</a>';}).join("")+
+    '<a href="#glossary">'+t(STR.navGlossary)+'</a></nav>';
+
+  var hero = '<section class="hero"><span class="hero__motif">◆&nbsp;&nbsp;◆&nbsp;&nbsp;◆</span>'+
+    '<span class="label">'+t(STR.heroLabel)+'</span><h1>'+t(STR.heroTitle)+'</h1><p>'+t(STR.heroP)+'</p></section>';
+
+  var how = '<div class="callout"><h3>'+t(STR.howTitle)+'</h3><p>'+t(STR.howP)+'</p><ol>'+
+    STR.howSteps.map(function(st){return "<li>"+t(st)+"</li>";}).join("")+'</ol></div>';
+
+  var secs = SECTIONS.map(function(s){
+    return '<section class="sec" id="'+s.id+'"><span class="label">'+labelSection+s.num+'</span>'+
+      '<h2>'+t(s.title)+'</h2>'+
+      s.blocks.map(blockHTML).join("")+
+      '<div class="contribute" data-key="'+s.key+'" data-title="'+t(s.title).replace(/"/g,"&quot;")+'"></div>'+
+      '</section>';
+  }).join("");
+
+  var gloss = '<section class="sec" id="glossary"><span class="label">'+t(STR.glossaryLabel)+'</span>'+
+    '<h2>'+t(STR.glossaryTitle)+'</h2><p>'+t(STR.glossaryIntro)+'</p><dl class="glossary">'+
+    STR.glossary.map(function(g){return "<dt>"+t(g.t)+"</dt><dd>"+t(g.d)+"</dd>";}).join("")+'</dl></section>';
+
+  document.getElementById("main").innerHTML = hero + how + nav + secs + gloss;
+}
+
+function buildForm(slot){
+  var sectionKey = slot.getAttribute("data-key");
+  var sectionTitle = slot.getAttribute("data-title");
+  var me = recall();
+  function optRole(r){ return '<option value="'+r.v+'"'+((me.role===r.v)?' selected':'')+'>'+t(r)+'</option>'; }
+  function optCat(c){ return '<option value="'+c.v+'"'+((c.v===DEFAULT_CAT)?' selected':'')+'>'+t(c)+'</option>'; }
+
+  slot.innerHTML =
+    '<button class="contribute__btn" type="button">'+t(STR.form.contribute)+'</button>'+
+    '<form class="comment-form" novalidate>'+
+      '<h4>'+t(STR.form.heading)+' <strong>'+sectionTitle+'</strong></h4>'+
+      '<div class="row">'+
+        '<div class="field"><label>'+t(STR.form.name)+'</label>'+
+          '<input type="text" name="name" value="'+((me.name||"").replace(/"/g,"&quot;"))+'" placeholder="'+t(STR.form.namePh)+'" required></div>'+
+        '<div class="field"><label>'+t(STR.form.role)+'</label><select name="role">'+ROLES.map(optRole).join("")+'</select></div>'+
+      '</div>'+
+      '<div class="field"><label>'+t(STR.form.category)+'</label><select name="category">'+CATEGORIES.map(optCat).join("")+'</select>'+
+        '<div class="hint">'+t(STR.form.categoryHint)+'</div></div>'+
+      '<div class="field"><label>'+t(STR.form.comment)+'</label>'+
+        '<textarea name="comment" placeholder="'+t(STR.form.commentPh)+'" required></textarea></div>'+
+      '<div class="submit-row"><button type="submit" class="submit">'+t(STR.form.submit)+'</button>'+
+        '<p class="form-status" aria-live="polite"></p></div>'+
+    '</form>';
+
+  var btn = slot.querySelector(".contribute__btn");
+  var form = slot.querySelector(".comment-form");
+  var status = slot.querySelector(".form-status");
+  btn.addEventListener("click", function(){ form.classList.toggle("open"); });
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    var data = {
+      name: form.name.value.trim(), role: form.role.value,
+      section: sectionKey, category: form.category.value,
+      comment: form.comment.value.trim(),
+      language: L, page: location.href, submittedAt: new Date().toISOString()
+    };
+    if(!data.name || !data.comment){ status.className="form-status form-status--error"; status.textContent=t(STR.form.validate); return; }
+    remember(data.name, data.role);
+    var submitBtn = form.querySelector("button.submit");
+    submitBtn.disabled = true; status.className="form-status"; status.textContent=t(STR.form.sending);
+
+    function resetOk(msg){ status.className="form-status form-status--ok"; status.textContent=msg;
+      form.comment.value=""; form.category.value=DEFAULT_CAT; submitBtn.disabled=false; }
+
+    if(IS_DEMO){ setTimeout(function(){ resetOk(t(STR.form.okDemo)); }, 350); return; }
+    try{
+      await fetch(CONFIG.SCRIPT_URL, {method:"POST", mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data)});
+      resetOk(t(STR.form.okLive));
+    }catch(err){
+      status.className="form-status form-status--error"; status.textContent=t(STR.form.err); submitBtn.disabled=false;
+    }
+  });
+}
+
+function applyLang(){
+  document.documentElement.lang = L;
+  document.documentElement.dir = (L==="ar") ? "rtl" : "ltr";
+  try{ localStorage.setItem("fopo_lang", L); }catch(e){}
+  document.getElementById("langBtn").textContent = t(STR.toggleTo);
+  document.getElementById("hName").textContent = t(STR.brand);
+  document.getElementById("fName").textContent = t(STR.footer);
+  var banner = document.getElementById("demoBanner");
+  if(IS_DEMO){ banner.classList.remove("banner--hidden"); banner.innerHTML = t(STR.banner); }
+  else { banner.classList.add("banner--hidden"); }
+  renderMain();
+  document.querySelectorAll(".contribute").forEach(buildForm);
+}
+
+document.getElementById("langBtn").addEventListener("click", function(){
+  L = (L==="ar") ? "en" : "ar"; applyLang();
+});
+
+applyLang();
+</script>
+</body>
+</html>
